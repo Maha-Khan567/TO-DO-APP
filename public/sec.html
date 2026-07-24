@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To do list</title>
+    <link rel="stylesheet" href="stylee.css">
+</head>
+<body>  
+    
+    <input type="text" id="todo" placeholder="New task">
+    <br>
+    <button id="btn">Add</button>
+    <ul  type=none id="todolist"></ul>
+     <button id="home" ><h1><a href="index.html"> HOME </a></h1></button> 
+<script src="index.js">
+const userId = localStorage.getItem('userId');
+if (!userId) {
+      alert("Please log in first!");
+      window.location.href = 'login.html';
+  }
+  function loadTodos() {
+      fetch(`http://localhost:3000/todos?userId=${userId}`) 
+          .then(res => res.json())
+          .then(todos => {
+             
+          })
+          .catch(err => console.error("Error loading todos:", err));
+  }
+  loadTodos();
+
+
+</script>    
+</body>
+</html>

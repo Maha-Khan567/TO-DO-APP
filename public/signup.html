@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+    <style>
+ #home{
+      
+        background-color:whitesmoke;
+        border-color: whitesmoke;
+        height:60px;
+        width:200px;
+
+    }
+    #home a{
+      text-decoration: none; } 
+
+</style>
+</head>
+<body>
+        <div>
+    
+<form action="submit.html" method="get" id="signup">
+      <table>
+        <tr>
+          <td class="label">Email</td>
+          <td><input type="email" id="signupEmail" name="email" placeholder="xyz@fast.pk" required></td>
+        </tr>
+         <tr>
+          <td>Name</td>
+          <td><input type="text" id="signupName" name="name" placeholder="Enter your name" required></td>
+        </tr>
+         
+                <tr>
+          <td>Password</td>
+          <td><input type="password" id="signupPassword" name="password" placeholder="Enter password" required></td>
+        </tr>
+      
+      
+              <tr>
+          <td colspan="2">
+            <button type="submit" >Submit </button>
+          </td>
+        </tr>
+    </table>
+
+
+</form>
+</div>
+  <button id="home" ><a href="index.html"> HOME </a></button> 
+  <script>
+  const signupForm = document.getElementById('signup');
+  signupForm.addEventListener('submit', function(e) {
+
+e.preventDefault();
+const name = document.getElementById('signupName').value;
+const email = document.getElementById('signupEmail').value;
+const password = document.getElementById('signupPassword').value;
+const userData = {
+    name: name,
+    email: email,
+    password: password
+    
+};
+
+
+
+fetch('http://localhost:3000/signup', {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(userData)
+})
+.then(response => response.json()) // This parses the backend server's JSON response
+.then(data => {
+   
+    if (data.error) {
+       
+        alert("Signup failed: " + data.error);
+    } else {
+      
+        alert(data.message); 
+        window.location.href = 'login.html';
+    }
+})
+.catch(err => {
+    console.error("Network error:", err);
+    alert("Could not connect to the server.");
+});
+console.log("Success! Captured user data:", userData);
+alert("Form submitted! Check your console.");
+});
+  </script>
+</body>
+</html>

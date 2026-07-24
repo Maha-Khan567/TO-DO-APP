@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+       #home{
+      
+        background-color:whitesmoke;
+        border-color: whitesmoke;
+        height:60px;
+        width:200px;
+          
+    }
+    #home a{
+      text-decoration: none; } 
+</style>
+</head>
+<body>
+    <div>
+    
+<form action="submit.html" method="get" id="login">
+      <table>
+       <tr>
+          <td class="label">Email</td>
+          <td><input type="email" id="loginEmail" name="email" placeholder="xyz@fast.pk"  required></td>
+        </tr>
+                <tr>
+          <td>Password</td>
+          <td><input type="password" id="loginPassword" name="password"  placeholder="Enter password"  required></td>
+        </tr>
+          <tr>
+          <td colspan="2">
+            <button type="submit" >Submit </button>
+          </td>
+        </tr>
+        
+      </table>
+
+
+</form>
+</div>
+ <button id="home" ><a href="index.html"> HOME </a></button> 
+
+
+  <script>
+  const loginForm = document.getElementById('login');
+  loginForm.addEventListener('submit', function(e) {
+
+e.preventDefault();
+
+const email = document.getElementById('loginEmail').value;
+const password = document.getElementById('loginPassword').value;
+const userData = {
+    
+    email: email,
+    password: password
+};
+fetch('http://localhost:3000/login', {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(userData) 
+})
+.then(response => response.json())
+.then(data => {
+  console.log(" SERVER RESPONSE:", data);
+    if (data.error) {
+        alert("Login failed: " + data.error);
+    } else {
+        if (!data.user || !data.user.id) {
+            alert("Error: Server did not send back a user ID! Check server.js.");
+            return;
+        }
+       localStorage.setItem('userId', data.user.id);
+       alert("Login successful!");
+        setTimeout(() => {
+            window.location.href = 'sec.html'; 
+        }, 100);
+    }
+})
+.catch(err => {
+    console.error("Error:", err);
+});
+
+});
+  </script>
+</body>
+</html>
